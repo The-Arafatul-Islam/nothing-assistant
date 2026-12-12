@@ -63,6 +63,17 @@ The app declares these Android components:
 - The APK is a debug build signed with a temporary key. Updating may require uninstalling the old version first.
 - Behaviour on other phones is untested.
 
+## FAQ
+
+**How do I stop Google Assistant from opening when I long-press my earbuds?**
+Install Nothing Assistant and set it as your default digital assistant app. The long-press command then goes to this app, which closes instantly.
+
+**Can I disable the long-press gesture on earbuds that have no app?**
+Yes, indirectly. The gesture sends an assistant command to the phone, so replacing the default assistant swallows it. Other touch gestures keep working.
+
+**Does it work on Xiaomi, Redmi, POCO (HyperOS / MIUI)?**
+Tested on Redmi 15 4G with HOCO EQ2 earbuds. Other devices are untested.
+
 ## Build it yourself (no PC needed)
 
 The repo includes a GitHub Actions workflow (`.github/workflows/build.yml`). Every push builds the APK and publishes it to Releases. You can also run it manually from the **Actions** tab.
