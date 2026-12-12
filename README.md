@@ -70,7 +70,7 @@ The repo includes a GitHub Actions workflow (`.github/workflows/build.yml`). Eve
 ## Credits
 
 - **Code:** written by **Claude** (AI by [Anthropic](https://www.anthropic.com)).
-- **Idea, testing, GitHub setup and direction:** [**The-Arafatul-islam**](https://github.com/The-Arafatul-islam), vibe coder.
+- **Idea, testing, GitHub setup and direction:** [**The-Arafatul-islam**](https://github.com/The-Arafatul-Islam), vibe coder.
 
 Built entirely from a phone through a conversation with Claude, with no PC.
 
