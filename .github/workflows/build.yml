@@ -25,7 +25,11 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk Nothing-Assistant.apk
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1
-          files: app/build/outputs/apk/debug/*.apk
+          name: Nothing Assistant v1.0
+          files: Nothing-Assistant.apk
