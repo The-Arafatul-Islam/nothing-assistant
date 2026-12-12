@@ -33,7 +33,7 @@ Nothing Assistant registers itself as a digital assistant app. When the earbud s
 
 ## Install
 
-1. Go to the [**Releases**](../../releases) page and download `app-debug.apk`.
+1. Go to the [**Releases**](../../releases) page and download `Nothing-Assistant.apk`.
 2. Open the file and allow "Install unknown apps" if asked.
 3. Go to **Settings → Apps → Default apps → Digital assistant app** (on some phones: *Assist and voice input*) and select **Nothing Assistant**.
 4. Long-press your earbud. Nothing should happen.
