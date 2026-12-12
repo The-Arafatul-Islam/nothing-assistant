@@ -70,7 +70,7 @@ The repo includes a GitHub Actions workflow (`.github/workflows/build.yml`). Eve
 ## Credits
 
 - **Code:** written by **Claude** (AI by [Anthropic](https://www.anthropic.com)).
-- **Idea, testing, GitHub setup and direction:** [**The-Arafatul-islam**](https://github.com/The-Arafatul-Islam), vibe coder.
+- **Idea, testing, GitHub setup and direction:** [**The-Arafatul-Islam**](https://github.com/The-Arafatul-Islam), vibe coder.
 
 Built entirely from a phone through a conversation with Claude, with no PC.
 
@@ -86,4 +86,4 @@ Released under the [MIT License](LICENSE).
 
 **ইনস্টল:** Releases থেকে APK নামান, ইনস্টল করুন, তারপর Settings → Apps → Default apps → Digital assistant app থেকে **Nothing Assistant** সিলেক্ট করুন।
 
-**কোড:** Claude (Anthropic-এর AI) লিখেছে। **আইডিয়া, পরীক্ষা ও পরিচালনা:** The-Arafatul-islam (vibe coder)।# nothing-assistant
+**কোড:** Claude (Anthropic-এর AI) লিখেছে। **আইডিয়া, পরীক্ষা ও পরিচালনা:** The-Arafatul-Islam (vibe coder)।# nothing-assistant
