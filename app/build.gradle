@@ -18,4 +18,23 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    signingConfigs {
+        release {
+            def pass = System.getenv("KS_PASS")
+            if (pass != null) {
+                storeFile rootProject.file("keystore.jks")
+                storePassword pass
+                keyAlias "nothing"
+                keyPassword pass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
 }
