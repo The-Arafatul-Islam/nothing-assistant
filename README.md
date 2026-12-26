@@ -30,15 +30,18 @@ Nothing Assistant registers itself as a digital assistant app. When the earbud s
 - **Zero permissions.** No internet, no storage, no microphone, no contacts.
 - **No UI, no background work, no data collection.** Open source, so you can verify it.
 - **Tiny.** A few Java classes only.
+- **Signed releases.** Every release is signed with the same permanent key, so updates install directly over the old version.
 
 ## Install
 
-1. Go to the [**Releases**](../../releases) page and download `Nothing-Assistant.apk`.
+1. Go to the [**Releases**](../../releases) page and download `Nothing-Assistant.apk` from the latest release.
 2. Open the file and allow "Install unknown apps" if asked.
 3. Go to **Settings → Apps → Default apps → Digital assistant app** (on some phones: *Assist and voice input*) and select **Nothing Assistant**.
 4. Long-press your earbud. Nothing should happen.
 
 > Tip: To reduce what any assistant app can access, you can also turn off *Use text from screen* and *Use screenshot* on that same settings page. This app does not use them anyway.
+
+**Updating:** Install the newer APK over the old one. No need to uninstall. If you installed a version older than v1.1, uninstall it once first, because earlier builds used a temporary signing key.
 
 ## Tested on
 
@@ -56,11 +59,20 @@ The app declares these Android components:
 - `RecognitionService` (empty) helps the app appear in the assistant list on more Android versions.
 - `NoopActivity` handles the `ASSIST`, `VOICE_COMMAND` and `VOICE_ASSIST` intents and closes instantly, so HyperOS has somewhere to send the command.
 
+## Security
+
+- **No permissions.** The app declares none, so it cannot access the internet, files, microphone or contacts. You can confirm this in Android's app info screen.
+- **Open source.** The whole app is a handful of short Java files in this repository.
+- **Built in public.** APKs are produced by the GitHub Actions workflow in this repository (`.github/workflows/build.yml`), not on a private machine.
+- **Permanent signing key, kept secret.** Releases are signed with a private key stored only as encrypted GitHub Actions secrets (`KEYSTORE_BASE64` and `KS_PASS`). The key is not in the repository, and its password is never printed in build logs.
+- **Only the owner can change the code.** Others can fork the repository or send pull requests, but nothing is merged without the owner's approval, and forks cannot read the secrets.
+
+Found a security problem? Please open an issue describing it, without posting any secret values.
+
 ## Known limitations
 
 - Only the assistant long-press command is affected. This app cannot remap other gestures.
 - While it is your default assistant, you cannot use Google Assistant or Gemini through the assistant shortcut. Switch the default back in settings if you need it.
-- The APK is a debug build signed with a temporary key. Updating may require uninstalling the old version first.
 - Behaviour on other phones is untested.
 
 ## FAQ
@@ -76,7 +88,9 @@ Tested on Redmi 15 4G with HOCO EQ2 earbuds. Other devices are untested.
 
 ## Build it yourself (no PC needed)
 
-The repo includes a GitHub Actions workflow (`.github/workflows/build.yml`). Every push builds the APK and publishes it to Releases. You can also run it manually from the **Actions** tab.
+The repository includes a GitHub Actions workflow (`.github/workflows/build.yml`). Pushing code builds a signed APK and publishes it to Releases. You can also run it manually from the **Actions** tab.
+
+If you fork the project, the build needs your own signing key. Create a PKCS12 keystore with the alias `nothing`, then add two repository secrets: `KEYSTORE_BASE64` (the keystore file encoded as base64) and `KS_PASS` (its password). Keep the key and password backed up somewhere safe, because GitHub never shows a secret again after you save it.
 
 ## Credits
 
@@ -95,6 +109,8 @@ Released under the [MIT License](LICENSE).
 
 অনেক সস্তা TWS ইয়ারবাডে লং-প্রেস করলে ফোনে Google Assistant খুলে যায়, আর ইয়ারবাডের সেটিংস বদলানোর কোনো অ্যাপ থাকে না। এই অ্যাপটি নিজেকে "Digital assistant" হিসেবে ফোনে নিবন্ধন করে। লং-প্রেস করলে ফোন এই অ্যাপটিকেই ডাকে, আর অ্যাপটি কিছু না করেই সাথে সাথে বন্ধ হয়ে যায়। ফলে Google Assistant আর খোলে না।
 
-**ইনস্টল:** Releases থেকে APK নামান, ইনস্টল করুন, তারপর Settings → Apps → Default apps → Digital assistant app থেকে **Nothing Assistant** সিলেক্ট করুন।
+**ইনস্টল:** Releases থেকে সর্বশেষ APK নামান, ইনস্টল করুন, তারপর Settings → Apps → Default apps → Digital assistant app থেকে **Nothing Assistant** সিলেক্ট করুন।
 
-**কোড:** Claude (Anthropic-এর AI) লিখেছে। **আইডিয়া, পরীক্ষা ও পরিচালনা:** The-Arafatul-Islam (vibe coder)।# nothing-assistant
+**নিরাপত্তা:** অ্যাপে কোনো পারমিশন নেই। রিলিজ স্থায়ী কী দিয়ে সাইন করা, আর কী-টা শুধু GitHub-এর এনক্রিপ্ট করা Secret-এ আছে।
+
+**কোড:** Claude (Anthropic-এর AI) লিখেছে। **আইডিয়া, পরীক্ষা ও পরিচালনা:** The-Arafatul-Islam (vibe coder)।
