@@ -1,8 +1,11 @@
 name: Build APK
 
 on:
-  push:
   workflow_dispatch:
+  push:
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
 
 permissions:
   contents: write
@@ -22,14 +25,24 @@ jobs:
         with:
           gradle-version: '8.2'
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Restore and check keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks
+          keytool -list -keystore keystore.jks -storetype PKCS12 -storepass "$KS_PASS" -alias nothing
+
+      - name: Build signed release APK
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk Nothing-Assistant.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Nothing-Assistant.apk
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1
-          name: Nothing Assistant v1.0
+          tag_name: v1.1
+          name: Nothing Assistant v1.1
           files: Nothing-Assistant.apk
